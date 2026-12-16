@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conce</title>
+<meta name="description" content="Conce 的个人主页 — 电气工程在读，喜欢动手做硬件。">
+<style>
+  :root {
+    --bg: #0b0b0f;
+    --panel: #121218;
+    --text: #ededea;
+    --muted: #9a9aa3;
+    --faint: #5c5c66;
+    --line: rgba(255, 255, 255, 0.09);
+    --accent: #c9a96a;
+    --accent-soft: rgba(201, 169, 106, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* ambient glow + grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(720px 420px at 50% -120px, rgba(201, 169, 106, 0.13), transparent 65%),
+      radial-gradient(560px 380px at 88% 32%, rgba(96, 120, 200, 0.07), transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px 72px;
+  }
+  /* hero */
+  .hero {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 96px 0 64px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .eyebrow::after {
+    content: "";
+    height: 1px;
+    flex: 0 0 56px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+  h1 {
+    margin-top: 28px;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(72px, 14vw, 128px);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.02;
+  }
+  h1 .dot { color: var(--accent); }
+  .tagline {
+    margin-top: 30px;
+    max-width: 520px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .tagline strong { color: var(--text); font-weight: 500; }
+  .scroll-hint {
+    margin-top: 72px;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--faint);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .scroll-hint::before {
+    content: "";
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(180deg, transparent, var(--faint));
+  }
+  /* sections */
+  section { padding: 72px 0 8px; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--accent);
+  }
+  h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .section-en {
+    margin-left: auto;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  /* project card */
+  .project {
+    margin-top: 36px;
+    padding: 36px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .project:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 169, 106, 0.4);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(201, 169, 106, 0.08);
+  }
+  .project-kicker {
+    font-size: 12px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .project h3 {
+    margin-top: 12px;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .project p { margin-top: 12px; color: var(--muted); font-size: 16px; max-width: 560px; }
+  .tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 13px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 14px;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  .tag:hover { color: var(--accent); border-color: rgba(201,169,106,0.45); background: var(--accent-soft); }
+  /* study list */
+  ul.plain { list-style: none; }
+  ul.plain li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 20px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 17px;
+    transition: padding-left 0.3s ease;
+  }
+  ul.plain li:hover { padding-left: 14px; }
+  ul.plain li .idx {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--faint);
+    flex: 0 0 28px;
+  }
+  ul.plain li span { color: var(--muted); font-size: 15px; }
+  footer {
+    margin-top: 104px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: var(--faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    text-transform: uppercase;
+  }
+  footer .brand { color: var(--muted); }
+  footer .brand i { color: var(--accent); font-style: normal; }
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+  @media (max-width: 560px) {
+    .hero { min-height: 78vh; padding-top: 72px; }
+    .project { padding: 28px 24px; }
+    .project h3 { font-size: 25px; }
+    ul.plain li { flex-wrap: wrap; gap: 4px 16px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow reveal">Personal Site · Est. 2026</p>
+    <h1 class="reveal">Conce<span class="dot">.</span></h1>
+    <p class="tagline reveal">电气工程在读，喜欢动手做硬件。<br>
+      把想法做成<strong>能飞、能跑</strong>的东西。</p>
+    <p class="scroll-hint reveal">Scroll</p>
+  </header>
+
+  <section>
+    <div class="section-head reveal">
+      <span class="section-num">01</span>
+      <h2>项目</h2>
+      <span class="section-en">Projects</span>
+    </div>
+    <article class="project reveal">
+      <p class="project-kicker">Flight Controller · ESP32</p>
+      <h3>ESP32 四轴无人机</h3>
+      <p>以 ESP32 为飞控、MPU6050 为姿态传感器的迷你四轴，运行 Flix 固件，
+         通过 Wi-Fi 与 QGroundControl 地面站通信，虚拟摇杆控制，已成功起飞。</p>
+      <div class="tags">
+        <span class="tag">ESP32</span>
+        <span class="tag">嵌入式</span>
+        <span class="tag">PID 控制</span>
+        <span class="tag">MAVLink</span>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <div class="section-head reveal">
+      <span class="section-num">02</span>
+      <h2>在学</h2>
+      <span class="section-en">Studying</span>
+    </div>
+    <ul class="plain">
+      <li class="reveal"><span class="idx">i.</span>电力系统分析<span>潮流计算 · 频率调整</span></li>
+      <li class="reveal"><span class="idx">ii.</span>微机原理<span>单片机与接口技术</span></li>
+      <li class="reveal"><span class="idx">iii.</span>数值计算<span>插值 · 拟合 · 迭代</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span class="brand">conce<i>.</i>loc<i>.</i>cc</span>
+    <span>© 2026 Conce</span>
+  </footer>
+</main>
+<script>
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
